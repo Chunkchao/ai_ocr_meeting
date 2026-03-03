@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能会议纪要工具</title>
+    <link rel="stylesheet" href="static/style.css">
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="static/script.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- 左侧控制中心 -->
+        <div class="control-center">
+            <div class="control-header">
+                <h2>控制中心</h2>
+            </div>
+            
+            <div class="control-section">
+                <button id="start-recording" class="btn primary-btn">
+                    <span class="btn-icon">🎙️</span>
+                    开始录音
+                </button>
+                <div id="recording-info" class="recording-info">
+                    <div id="recording-time" class="recording-time">00:00</div>
+                    <div id="recording-status" class="recording-status">就绪</div>
+                </div>
+            </div>
+            
+            <div class="control-section">
+                <button id="process-audio" class="btn secondary-btn">
+                    <span class="btn-icon">🎵</span>
+                    从音频文件生成纪要
+                </button>
+            </div>
+            
+            <div class="control-section">
+                <button id="view-history" class="btn secondary-btn">
+                    <span class="btn-icon">📋</span>
+                    查看历史纪要
+                </button>
+            </div>
+            
+            <div class="control-section">
+                <button id="view-recordings" class="btn secondary-btn">
+                    <span class="btn-icon">🎤</span>
+                    查看录音文件
+                </button>
+            </div>
+            
+            <div class="control-section">
+                <button id="toggle-theme" class="btn secondary-btn">
+                    <span class="btn-icon">🌙</span>
+                    切换暗色主题
+                </button>
+            </div>
+            
+            <div class="control-section">
+                <button id="exit" class="btn danger-btn">
+                    <span class="btn-icon">🚪</span>
+                    退出程序
+                </button>
+            </div>
+            
+            <div class="progress-section">
+                <div class="progress-label">处理进度</div>
+                <div class="progress-bar">
+                    <div id="progress-fill" class="progress-fill"></div>
+                </div>
+                <div id="progress-text" class="progress-text">就绪</div>
+            </div>
+            
+            <div class="shortcut-section">
+                <h3>快捷键</h3>
+                <div class="shortcut-item">
+                    <span class="shortcut-key">Ctrl+R</span>
+                    <span class="shortcut-desc">开始/停止录音</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 右侧会议纪要区域 -->
+        <div class="summary-area">
+            <div class="summary-header">
+                <div class="summary-tabs">
+                    <button id="tab-preview" class="tab-btn active">纪要预览</button>
+                    <button id="tab-history" class="tab-btn">历史纪要</button>
+                </div>
+            </div>
+            
+            <div class="summary-content">
+                <!-- 纪要预览内容 -->
+                <div id="preview-content" class="tab-content active">
+                    <div class="empty-state">
+                        <div class="empty-icon">📝</div>
+                        <h3>准备就绪</h3>
+                        <p>点击开始录音按钮或从音频文件生成纪要</p>
+                    </div>
+                </div>
+                
+                <!-- 历史纪要内容 -->
+                <div id="history-content" class="tab-content">
+                    <div class="history-list">
+                        <!-- 历史纪要列表将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 音频文件选择模态框 -->
+    <div id="audio-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>选择音频文件</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="audio-list" class="file-list">
+                    <!-- 音频文件列表将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

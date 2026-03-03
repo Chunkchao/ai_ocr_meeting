@@ -1,0 +1,16 @@
+pyaudio
+python-dotenv
+keyboard
+colorama
+flask
+flask-socketio
+gevent-websocket
+numpy
+modelscope>=1.13.0
+torch
+packaging
+addict
+datasets
+oss2
+qwen-asr
+transformers
